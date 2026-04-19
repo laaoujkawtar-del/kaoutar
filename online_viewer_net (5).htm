@@ -1,0 +1,1233 @@
+
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kaoutar Laaouj — Fashion Designer · Oujda</title>
+  <meta name="description" content="Kaoutar Laaouj, créatrice de mode à Oujda. Créations sur mesure, stylisme et retouches. Bd. Med VI, Oujda." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Raleway:wght@200;300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ═══════════════════════════════════════════
+       RESET & VARIABLES
+    ═══════════════════════════════════════════ */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    :root {
+      --dark:       #1c1b18;
+      --dark2:      #242320;
+      --dark3:      #2e2c27;
+      --gold:       #c9a84c;
+      --gold-light: #e2c46e;
+      --gold-pale:  #f0dfa0;
+      --cream:      #f5edd8;
+      --muted:      #9a8a6a;
+      --border:     rgba(201,168,76,0.18);
+      --nav-h:      80px;
+    }
+
+    body {
+      background: var(--dark);
+      color: var(--cream);
+      font-family: 'Cormorant Garamond', serif;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* ═══════════════════════════════════════════
+       CUSTOM CURSOR
+    ═══════════════════════════════════════════ */
+    #cursor {
+      position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9999;
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--gold);
+      transform: translate(-50%, -50%);
+      transition: transform 0.08s ease, width 0.25s ease, height 0.25s ease, opacity 0.25s;
+    }
+    #cursor-ring {
+      position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9998;
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 1px solid var(--gold);
+      transform: translate(-50%, -50%);
+      transition: transform 0.18s ease;
+      opacity: 0.5;
+    }
+    body:hover #cursor { opacity: 1; }
+
+    /* ═══════════════════════════════════════════
+       NOISE TEXTURE OVERLAY
+    ═══════════════════════════════════════════ */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 1; pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      background-size: 150px;
+      opacity: 0.35;
+    }
+
+    /* ═══════════════════════════════════════════
+       NAVBAR
+    ═══════════════════════════════════════════ */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      height: var(--nav-h);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 6vw;
+      transition: background 0.4s, box-shadow 0.4s;
+    }
+    nav.scrolled {
+      background: rgba(28,27,24,0.95);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 1px 0 var(--border);
+    }
+    .nav-logo {
+      font-family: 'Cinzel', serif;
+      font-size: 1rem;
+      letter-spacing: 0.3em;
+      color: var(--gold);
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+    .nav-links {
+      display: flex; gap: 40px; list-style: none;
+    }
+    .nav-links a {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    /* hamburger mobile */
+    .nav-burger {
+      display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px;
+    }
+    .nav-burger span {
+      display: block; width: 24px; height: 1px; background: var(--gold);
+      transition: transform 0.3s, opacity 0.3s;
+    }
+    .nav-burger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .nav-burger.open span:nth-child(2) { opacity: 0; }
+    .nav-burger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+    /* mobile menu */
+    .nav-mobile {
+      display: none; position: fixed; inset: 0; z-index: 99;
+      background: var(--dark); flex-direction: column;
+      align-items: center; justify-content: center; gap: 36px;
+    }
+    .nav-mobile.open { display: flex; }
+    .nav-mobile a {
+      font-family: 'Cinzel', serif;
+      font-size: 1.6rem;
+      color: var(--gold);
+      text-decoration: none;
+      letter-spacing: 0.2em;
+      transition: opacity 0.3s;
+    }
+    .nav-mobile a:hover { opacity: 0.7; }
+
+    /* ═══════════════════════════════════════════
+       HERO
+    ═══════════════════════════════════════════ */
+    #hero {
+      position: relative; height: 100vh; min-height: 640px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 55% 45%, #302e28 0%, var(--dark) 65%);
+    }
+
+    /* animated gold particles */
+    .particles { position: absolute; inset: 0; pointer-events: none; }
+    .particle {
+      position: absolute;
+      width: 2px; height: 2px;
+      border-radius: 50%;
+      background: var(--gold);
+      animation: float var(--dur, 8s) ease-in-out infinite var(--delay, 0s);
+      opacity: 0;
+    }
+    @keyframes float {
+      0%   { transform: translateY(0) scale(1); opacity: 0; }
+      20%  { opacity: 0.6; }
+      80%  { opacity: 0.3; }
+      100% { transform: translateY(-120px) scale(0.5); opacity: 0; }
+    }
+
+    /* left mandala */
+    .deco-mandala {
+      position: absolute; left: -6vw; top: 50%;
+      transform: translateY(-50%);
+      width: clamp(200px, 28vw, 400px);
+      opacity: 0.12;
+      animation: rotateSlow 90s linear infinite;
+    }
+    @keyframes rotateSlow {
+      from { transform: translateY(-50%) rotate(0deg); }
+      to   { transform: translateY(-50%) rotate(360deg); }
+    }
+
+    /* right chevrons */
+    .deco-chevrons {
+      position: absolute; right: 0; top: 50%;
+      transform: translateY(-50%);
+      display: flex; flex-direction: column; gap: 8px;
+      padding-right: 2vw;
+    }
+    .deco-chev {
+      width: 60px; height: 20px;
+      border-right: 1.5px solid var(--gold);
+      border-top: 1.5px solid var(--gold);
+      transform: rotate(45deg);
+    }
+
+    /* hero content */
+    .hero-content { position: relative; z-index: 2; text-align: center; }
+
+    .hero-seal {
+      width: clamp(140px, 18vw, 200px);
+      margin: 0 auto 40px;
+      animation: fadeScaleIn 1.4s cubic-bezier(0.16,1,0.3,1) both;
+    }
+    @keyframes fadeScaleIn {
+      from { opacity: 0; transform: scale(0.8) rotate(-5deg); }
+      to   { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+
+    .hero-name {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.2rem, 6vw, 5rem);
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: var(--gold-light);
+      line-height: 1;
+      animation: fadeUp 1.2s 0.3s both;
+    }
+    .hero-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1rem, 2.5vw, 1.5rem);
+      letter-spacing: 0.5em;
+      color: var(--muted);
+      margin-top: 14px;
+      text-transform: uppercase;
+      animation: fadeUp 1.2s 0.5s both;
+    }
+    .hero-divider {
+      width: 1px; height: 70px;
+      background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+      margin: 36px auto;
+      animation: grow 1.2s 0.8s both;
+    }
+    @keyframes grow {
+      from { height: 0; opacity: 0; }
+      to   { height: 70px; opacity: 1; }
+    }
+    .hero-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      color: var(--muted);
+      letter-spacing: 0.12em;
+      font-style: italic;
+      animation: fadeUp 1.2s 1s both;
+    }
+    .hero-cta-wrap {
+      display: flex; gap: 20px; justify-content: center; margin-top: 44px;
+      animation: fadeUp 1.2s 1.2s both;
+    }
+    .btn-primary {
+      padding: 15px 44px;
+      background: var(--gold);
+      color: var(--dark);
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.3s, transform 0.3s;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+    .btn-outline {
+      padding: 15px 44px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 400;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.3s, color 0.3s, transform 0.3s;
+    }
+    .btn-outline:hover { background: rgba(201,168,76,0.1); transform: translateY(-2px); }
+
+    .scroll-cue {
+      position: absolute; bottom: 36px; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      animation: fadeUp 1.4s 1.6s both;
+    }
+    .scroll-cue span {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.58rem;
+      letter-spacing: 0.4em;
+      color: var(--gold);
+      text-transform: uppercase;
+      opacity: 0.6;
+    }
+    .scroll-line {
+      width: 1px; height: 50px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: pulse 2s ease infinite;
+    }
+    @keyframes pulse { 0%,100% { opacity:0.4; } 50% { opacity:1; } }
+
+    /* ═══════════════════════════════════════════
+       SHARED SECTION STYLES
+    ═══════════════════════════════════════════ */
+    .section-wrap { padding: 110px 8vw; }
+    .container { max-width: 1200px; margin: 0 auto; }
+
+    .eyebrow {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.5em;
+      color: var(--gold);
+      text-transform: uppercase;
+      display: flex; align-items: center; gap: 16px;
+      margin-bottom: 18px;
+    }
+    .eyebrow::after {
+      content: ''; flex: 0 0 40px; height: 1px; background: var(--gold); opacity: 0.5;
+    }
+    .h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+      color: var(--gold-pale);
+      line-height: 1.15;
+    }
+    .body-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      line-height: 2;
+      color: var(--muted);
+      max-width: 500px;
+    }
+
+    /* reveal animation */
+    .reveal {
+      opacity: 0; transform: translateY(40px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+    .reveal.in { opacity: 1; transform: none; }
+    .reveal-left {
+      opacity: 0; transform: translateX(-40px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+    .reveal-left.in { opacity: 1; transform: none; }
+    .reveal-right {
+      opacity: 0; transform: translateX(40px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+    .reveal-right.in { opacity: 1; transform: none; }
+
+    /* ═══════════════════════════════════════════
+       MARQUEE BAND
+    ═══════════════════════════════════════════ */
+    .marquee-band {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden; padding: 18px 0;
+      background: var(--dark2);
+    }
+    .marquee-track {
+      display: flex; gap: 60px; width: max-content;
+      animation: marquee 18s linear infinite;
+    }
+    .marquee-track span {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--gold);
+      opacity: 0.6;
+      letter-spacing: 0.1em;
+      white-space: nowrap;
+    }
+    .marquee-dot { color: var(--gold) !important; opacity: 1 !important; font-style: normal !important; }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ═══════════════════════════════════════════
+       ABOUT
+    ═══════════════════════════════════════════ */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px; align-items: center;
+    }
+    .about-visual {
+      position: relative;
+    }
+    .about-frame {
+      width: 100%; aspect-ratio: 3/4;
+      background: var(--dark3);
+      display: flex; align-items: center; justify-content: center;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      position: relative;
+    }
+    .about-frame::before {
+      content: '';
+      position: absolute; inset: 12px;
+      border: 1px solid rgba(201,168,76,0.1);
+      pointer-events: none; z-index: 1;
+    }
+    .about-frame svg { width: 65%; opacity: 0.7; }
+    .about-badge {
+      position: absolute; bottom: -24px; right: -24px;
+      width: 120px; height: 120px;
+      background: var(--gold);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 2px;
+    }
+    .about-badge strong {
+      font-family: 'Cinzel', serif;
+      font-size: 1.8rem;
+      color: var(--dark);
+      line-height: 1;
+    }
+    .about-badge span {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.55rem;
+      letter-spacing: 0.2em;
+      color: var(--dark2);
+      text-transform: uppercase;
+    }
+    .about-text { padding-left: 20px; }
+    .about-text .body-text { margin-top: 28px; margin-bottom: 36px; max-width: 440px; }
+    .stats-row {
+      display: flex; gap: 44px; margin-top: 48px;
+      border-top: 1px solid var(--border); padding-top: 36px;
+    }
+    .stat-item { display: flex; flex-direction: column; gap: 4px; }
+    .stat-num {
+      font-family: 'Cinzel', serif;
+      font-size: 2rem; color: var(--gold); line-height: 1;
+    }
+    .stat-label {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.6rem; letter-spacing: 0.3em;
+      color: var(--muted); text-transform: uppercase;
+    }
+
+    /* ═══════════════════════════════════════════
+       SERVICES
+    ═══════════════════════════════════════════ */
+    #services { background: var(--dark2); }
+    .services-header {
+      text-align: center; margin-bottom: 70px;
+    }
+    .services-header .eyebrow { justify-content: center; }
+    .services-header .eyebrow::after { display: none; }
+    .services-header .eyebrow::before {
+      content: ''; flex: 0 0 40px; height: 1px; background: var(--gold); opacity: 0.5;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1px; background: var(--border);
+    }
+    .service-card {
+      background: var(--dark2);
+      padding: 52px 36px;
+      position: relative; overflow: hidden;
+      transition: background 0.4s;
+      cursor: default;
+    }
+    .service-card::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0;
+      width: 0; height: 2px;
+      background: var(--gold);
+      transition: width 0.5s ease;
+    }
+    .service-card:hover { background: #282620; }
+    .service-card:hover::after { width: 100%; }
+    .service-num {
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem; letter-spacing: 0.3em;
+      color: var(--gold); opacity: 0.4;
+      margin-bottom: 28px;
+    }
+    .service-icon-wrap {
+      width: 56px; height: 56px;
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 24px;
+      transition: border-color 0.3s;
+    }
+    .service-card:hover .service-icon-wrap { border-color: var(--gold); }
+    .service-icon-wrap svg { width: 24px; height: 24px; stroke: var(--gold); }
+    .service-name {
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem; letter-spacing: 0.18em;
+      color: var(--gold-pale); text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .service-desc {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic; font-size: 1.05rem;
+      color: var(--muted); line-height: 1.8;
+    }
+
+    /* ═══════════════════════════════════════════
+       GALLERY SECTION
+    ═══════════════════════════════════════════ */
+    #gallery { background: var(--dark); }
+    .gallery-header { margin-bottom: 60px; }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto;
+      gap: 12px;
+    }
+    .gallery-item {
+      background: var(--dark3);
+      border: 1px solid var(--border);
+      aspect-ratio: 3/4;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; position: relative;
+      transition: transform 0.4s ease;
+    }
+    .gallery-item:hover { transform: scale(1.02); z-index: 2; }
+    .gallery-item:nth-child(1) { grid-row: span 2; aspect-ratio: auto; min-height: 480px; }
+    .gallery-item svg { width: 50%; opacity: 0.15; }
+    .gallery-placeholder {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 14px;
+      background: linear-gradient(135deg, var(--dark3) 0%, #1a1915 100%);
+    }
+    .gallery-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic; font-size: 0.9rem;
+      color: var(--gold); opacity: 0.5;
+      letter-spacing: 0.2em;
+    }
+    .gallery-add-note {
+      margin-top: 28px;
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.65rem; letter-spacing: 0.3em;
+      color: var(--muted); text-align: center;
+      text-transform: uppercase;
+      opacity: 0.5;
+    }
+
+    /* ═══════════════════════════════════════════
+       TESTIMONIAL
+    ═══════════════════════════════════════════ */
+    #testimonial {
+      background: var(--dark2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .testimonial-inner {
+      max-width: 700px; margin: 0 auto; text-align: center;
+    }
+    .quote-mark {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 6rem; line-height: 0.5;
+      color: var(--gold); opacity: 0.2;
+      display: block; margin-bottom: 24px;
+    }
+    .quote-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic; font-size: clamp(1.4rem, 2.5vw, 2rem);
+      color: var(--cream); line-height: 1.7;
+    }
+    .quote-author {
+      margin-top: 28px;
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.65rem; letter-spacing: 0.4em;
+      color: var(--gold); text-transform: uppercase;
+    }
+
+    /* ═══════════════════════════════════════════
+       CONTACT
+    ═══════════════════════════════════════════ */
+    #contact { background: var(--dark); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px; align-items: start;
+    }
+    .contact-info { padding-top: 10px; }
+    .contact-info .body-text { margin: 24px 0 48px; max-width: 380px; }
+    .contact-list { display: flex; flex-direction: column; gap: 24px; }
+    .contact-item {
+      display: flex; align-items: flex-start; gap: 18px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .contact-item:last-child { border-bottom: none; }
+    .contact-icon {
+      width: 40px; height: 40px; flex-shrink: 0;
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .contact-icon svg { width: 16px; height: 16px; stroke: var(--gold); }
+    .contact-detail { display: flex; flex-direction: column; gap: 4px; }
+    .c-label {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.58rem; letter-spacing: 0.4em;
+      color: var(--gold); text-transform: uppercase;
+    }
+    .c-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem; color: var(--cream);
+      font-style: italic; text-decoration: none;
+      transition: color 0.3s;
+    }
+    a.c-value:hover { color: var(--gold); }
+
+    /* contact form */
+    .contact-form { display: flex; flex-direction: column; gap: 20px; }
+    .form-group { display: flex; flex-direction: column; gap: 8px; }
+    .form-label {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.6rem; letter-spacing: 0.4em;
+      color: var(--muted); text-transform: uppercase;
+    }
+    .form-input, .form-textarea {
+      background: var(--dark3);
+      border: 1px solid var(--border);
+      color: var(--cream);
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic; font-size: 1.05rem;
+      padding: 14px 18px;
+      outline: none;
+      transition: border-color 0.3s;
+      resize: none;
+    }
+    .form-input:focus, .form-textarea:focus { border-color: var(--gold); }
+    .form-input::placeholder, .form-textarea::placeholder { color: var(--muted); opacity: 0.5; }
+    .form-textarea { min-height: 130px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .form-submit {
+      align-self: flex-start;
+      padding: 16px 48px;
+      background: var(--gold);
+      color: var(--dark);
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.68rem; font-weight: 500;
+      letter-spacing: 0.35em; text-transform: uppercase;
+      border: none; cursor: pointer;
+      transition: background 0.3s, transform 0.3s;
+    }
+    .form-submit:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+    /* ═══════════════════════════════════════════
+       MAP STRIP
+    ═══════════════════════════════════════════ */
+    .map-strip {
+      height: 220px;
+      background: var(--dark2);
+      border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .map-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(201,168,76,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,76,0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .map-pin-wrap {
+      position: relative; z-index: 2; text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+    }
+    .map-pin { color: var(--gold); font-size: 2rem; animation: pinBounce 2s ease infinite; }
+    @keyframes pinBounce {
+      0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); }
+    }
+    .map-address {
+      font-family: 'Cinzel', serif;
+      font-size: 0.8rem; letter-spacing: 0.2em;
+      color: var(--gold); text-transform: uppercase;
+    }
+
+    /* ═══════════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════════ */
+    footer {
+      background: var(--dark);
+      border-top: 1px solid var(--border);
+      padding: 50px 8vw 30px;
+    }
+    .footer-top {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      flex-wrap: wrap; gap: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--border);
+    }
+    .footer-brand {}
+    .footer-logo {
+      font-family: 'Cinzel', serif;
+      font-size: 1.1rem; letter-spacing: 0.3em;
+      color: var(--gold); text-decoration: none;
+      display: block; margin-bottom: 10px;
+    }
+    .footer-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic; font-size: 1rem;
+      color: var(--muted);
+    }
+    .footer-links { display: flex; flex-direction: column; gap: 12px; }
+    .footer-links a {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.65rem; letter-spacing: 0.3em;
+      color: var(--muted); text-decoration: none; text-transform: uppercase;
+      transition: color 0.3s;
+    }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-social { display: flex; gap: 14px; }
+    .social-btn {
+      width: 40px; height: 40px;
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none; color: var(--muted);
+      font-family: 'Raleway', sans-serif; font-size: 0.7rem;
+      transition: border-color 0.3s, color 0.3s;
+    }
+    .social-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .footer-bottom {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px; padding-top: 24px;
+    }
+    .footer-copy {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.58rem; letter-spacing: 0.3em;
+      color: var(--muted); opacity: 0.5; text-transform: uppercase;
+    }
+
+    /* ═══════════════════════════════════════════
+       ANIMATIONS (shared)
+    ═══════════════════════════════════════════ */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    /* ═══════════════════════════════════════════
+       RESPONSIVE
+    ═══════════════════════════════════════════ */
+    @media (max-width: 900px) {
+      .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .about-visual { max-width: 360px; margin: 0 auto; }
+      .about-text { padding-left: 0; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 1; min-height: 260px; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .nav-burger { display: flex; }
+      body { cursor: auto; }
+      #cursor, #cursor-ring { display: none; }
+      .hero-name { letter-spacing: 0.1em; }
+      .hero-cta-wrap { flex-direction: column; align-items: center; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-item:nth-child(1) { grid-column: 1; min-height: 300px; }
+      .stats-row { flex-wrap: wrap; gap: 28px; }
+      .section-wrap { padding: 70px 6vw; }
+      .deco-mandala, .deco-chevrons { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Cursor -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">KL · Kaoutar Laaouj</a>
+  <ul class="nav-links">
+    <li><a href="#about">À propos</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#gallery">Créations</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-burger" id="burger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="nav-mobile" id="mobileMenu">
+  <a href="#about"    onclick="toggleMenu()">À propos</a>
+  <a href="#services" onclick="toggleMenu()">Services</a>
+  <a href="#gallery"  onclick="toggleMenu()">Créations</a>
+  <a href="#contact"  onclick="toggleMenu()">Contact</a>
+</div>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div class="particles" id="particles"></div>
+
+  <!-- Mandala déco gauche -->
+  <svg class="deco-mandala" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="150" cy="150" r="140" stroke="#c9a84c" stroke-width="1.5"/>
+    <circle cx="150" cy="150" r="118" stroke="#c9a84c" stroke-width="0.8"/>
+    <circle cx="150" cy="150" r="90"  stroke="#c9a84c" stroke-width="0.8"/>
+    <circle cx="150" cy="150" r="60"  stroke="#c9a84c" stroke-width="0.8"/>
+    <circle cx="150" cy="150" r="30"  stroke="#c9a84c" stroke-width="1"/>
+    <line x1="150" y1="10" x2="150" y2="290" stroke="#c9a84c" stroke-width="0.6"/>
+    <line x1="10"  y1="150" x2="290" y2="150" stroke="#c9a84c" stroke-width="0.6"/>
+    <line x1="51"  y1="51"  x2="249" y2="249" stroke="#c9a84c" stroke-width="0.6"/>
+    <line x1="249" y1="51"  x2="51"  y2="249" stroke="#c9a84c" stroke-width="0.6"/>
+    <ellipse cx="150" cy="32" rx="6" ry="14" fill="#c9a84c" opacity="0.8"/>
+    <ellipse cx="150" cy="32" rx="6" ry="14" fill="#c9a84c" opacity="0.8" transform="rotate(45 150 150)"/>
+    <ellipse cx="150" cy="32" rx="6" ry="14" fill="#c9a84c" opacity="0.8" transform="rotate(90 150 150)"/>
+    <ellipse cx="150" cy="32" rx="6" ry="14" fill="#c9a84c" opacity="0.8" transform="rotate(135 150 150)"/>
+    <ellipse cx="150" cy="32" rx="6" ry="14" fill="#c9a84c" opacity="0.8" transform="rotate(180 150 150)"/>
+    <ellipse cx="150" cy="32" rx="6" ry="14" fill="#c9a84c" opacity="0.8" transform="rotate(225 150 150)"/>
+    <ellipse cx="150" cy="32" rx="6" ry="14" fill="#c9a84c" opacity="0.8" transform="rotate(270 150 150)"/>
+    <ellipse cx="150" cy="32" rx="6" ry="14" fill="#c9a84c" opacity="0.8" transform="rotate(315 150 150)"/>
+    <polygon points="150,5 155,18 150,31 145,18" fill="#c9a84c"/>
+    <polygon points="150,269 155,282 150,295 145,282" fill="#c9a84c"/>
+    <polygon points="5,150 18,155 31,150 18,145" fill="#c9a84c"/>
+    <polygon points="269,150 282,155 295,150 282,145" fill="#c9a84c"/>
+  </svg>
+
+  <!-- Chevrons déco droite -->
+  <div class="deco-chevrons">
+    <div class="deco-chev" style="opacity:0.9;"></div>
+    <div class="deco-chev" style="opacity:0.65; margin-left:10px;"></div>
+    <div class="deco-chev" style="opacity:0.4;  margin-left:20px;"></div>
+    <div class="deco-chev" style="opacity:0.2;  margin-left:30px;"></div>
+  </div>
+
+  <div class="hero-content">
+    <!-- Sceau KL -->
+    <svg class="hero-seal" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="100" cy="100" r="92" stroke="#c9a84c" stroke-width="1.8"/>
+      <circle cx="100" cy="100" r="84" stroke="#c9a84c" stroke-width="0.6"/>
+      <ellipse cx="100" cy="24" rx="5.5" ry="13" fill="#c9a84c" opacity="0.8"/>
+      <ellipse cx="100" cy="24" rx="5.5" ry="13" fill="#c9a84c" opacity="0.8" transform="rotate(45 100 100)"/>
+      <ellipse cx="100" cy="24" rx="5.5" ry="13" fill="#c9a84c" opacity="0.8" transform="rotate(90 100 100)"/>
+      <ellipse cx="100" cy="24" rx="5.5" ry="13" fill="#c9a84c" opacity="0.8" transform="rotate(135 100 100)"/>
+      <ellipse cx="100" cy="24" rx="5.5" ry="13" fill="#c9a84c" opacity="0.8" transform="rotate(180 100 100)"/>
+      <ellipse cx="100" cy="24" rx="5.5" ry="13" fill="#c9a84c" opacity="0.8" transform="rotate(225 100 100)"/>
+      <ellipse cx="100" cy="24" rx="5.5" ry="13" fill="#c9a84c" opacity="0.8" transform="rotate(270 100 100)"/>
+      <ellipse cx="100" cy="24" rx="5.5" ry="13" fill="#c9a84c" opacity="0.8" transform="rotate(315 100 100)"/>
+      <polygon points="100,8  104,17 100,26 96,17"  fill="#c9a84c"/>
+      <polygon points="100,174 104,183 100,192 96,183" fill="#c9a84c"/>
+      <polygon points="8,100  17,104 26,100 17,96"  fill="#c9a84c"/>
+      <polygon points="174,100 183,104 192,100 183,96" fill="#c9a84c"/>
+      <line x1="36" y1="132" x2="164" y2="132" stroke="#c9a84c" stroke-width="0.8"/>
+      <text x="100" y="122" text-anchor="middle" font-family="Cormorant Garamond, serif" font-style="italic" font-size="68" fill="#c9a84c">KL</text>
+      <text x="100" y="149" text-anchor="middle" font-family="Cinzel, serif" font-size="10.5" fill="#c9a84c" letter-spacing="5">KAOUTAR</text>
+      <path id="arcTop" d="M 26,100 A 74,74 0 0,1 174,100" fill="none"/>
+      <text font-family="Raleway, sans-serif" font-size="6.5" fill="#c9a84c" letter-spacing="2.8" opacity="0.65">
+        <textPath href="#arcTop" startOffset="3%">KAOUTAR LAAOUJ · FASHION DESIGNER ·</textPath>
+      </text>
+    </svg>
+
+    <h1 class="hero-name">Kaoutar Laaouj</h1>
+    <p class="hero-sub">Fashion Designer</p>
+    <div class="hero-divider"></div>
+    <p class="hero-tagline">Élégance sur mesure · Oujda, Maroc</p>
+    <div class="hero-cta-wrap">
+      <a href="#contact" class="btn-primary">Prendre rendez-vous</a>
+      <a href="#services" class="btn-outline">Découvrir mes services</a>
+    </div>
+  </div>
+
+  <div class="scroll-cue">
+    <span>Défiler</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- MARQUEE BAND -->
+<div class="marquee-band">
+  <div class="marquee-track" id="marqueeTrack">
+    <span>Création sur mesure</span><span class="marquee-dot">◆</span>
+    <span>Stylisme</span><span class="marquee-dot">◆</span>
+    <span>Haute Couture</span><span class="marquee-dot">◆</span>
+    <span>Retouches</span><span class="marquee-dot">◆</span>
+    <span>Collections saisonnières</span><span class="marquee-dot">◆</span>
+    <span>Mode marocaine contemporaine</span><span class="marquee-dot">◆</span>
+    <span>Bd. Med VI · Oujda</span><span class="marquee-dot">◆</span>
+    <!-- duplicate for seamless loop -->
+    <span>Création sur mesure</span><span class="marquee-dot">◆</span>
+    <span>Stylisme</span><span class="marquee-dot">◆</span>
+    <span>Haute Couture</span><span class="marquee-dot">◆</span>
+    <span>Retouches</span><span class="marquee-dot">◆</span>
+    <span>Collections saisonnières</span><span class="marquee-dot">◆</span>
+    <span>Mode marocaine contemporaine</span><span class="marquee-dot">◆</span>
+    <span>Bd. Med VI · Oujda</span><span class="marquee-dot">◆</span>
+  </div>
+</div>
+
+<!-- ══ ABOUT ══ -->
+<section id="about" class="section-wrap">
+  <div class="container about-grid">
+    <div class="about-visual reveal-left">
+      <div class="about-frame">
+        <div class="gallery-placeholder" style="background: linear-gradient(145deg, #2a2820 0%, #1a1915 100%);">
+          <svg viewBox="0 0 100 140" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:55%; opacity:0.22;">
+            <path d="M35 35 Q25 15 50 8 Q75 15 65 35" stroke="#c9a84c" stroke-width="2" fill="none"/>
+            <path d="M35 35 Q30 42 32 55 Q33 75 45 82" stroke="#c9a84c" stroke-width="2" fill="none"/>
+            <path d="M65 35 Q70 42 68 55 Q67 75 55 82" stroke="#c9a84c" stroke-width="2" fill="none"/>
+            <path d="M45 82 Q43 105 38 125" stroke="#c9a84c" stroke-width="2" fill="none"/>
+            <path d="M55 82 Q57 105 62 125" stroke="#c9a84c" stroke-width="2" fill="none"/>
+            <path d="M32 55 Q18 62 14 76 Q13 88 26 92" stroke="#c9a84c" stroke-width="1.5" fill="none"/>
+            <path d="M68 55 Q82 62 86 76 Q87 88 74 92" stroke="#c9a84c" stroke-width="1.5" fill="none"/>
+            <path d="M24 30 Q50 22 76 30" stroke="#c9a84c" stroke-width="2.5" fill="none"/>
+            <path d="M34 30 Q50 17 66 30" stroke="#c9a84c" stroke-width="2" fill="none"/>
+          </svg>
+          <span class="gallery-label">Photo à ajouter</span>
+        </div>
+      </div>
+      <div class="about-badge">
+        <strong>KL</strong>
+        <span>Designer</span>
+      </div>
+    </div>
+
+    <div class="about-text reveal-right">
+      <p class="eyebrow">À propos</p>
+      <h2 class="h2">L'art de la mode,<br>réinventé à Oujda</h2>
+      <p class="body-text">
+        Kaoutar Laaouj est une créatrice de mode passionnée, installée sur le Boulevard Mohammed VI à Oujda. Alliant l'héritage artisanal marocain à une sensibilité moderne et épurée, chaque création est pensée comme une œuvre unique — taillée avec précision et portée avec fierté.
+      </p>
+      <a href="#contact" class="btn-primary" style="display:inline-block;">Me contacter</a>
+      <div class="stats-row">
+        <div class="stat-item">
+          <span class="stat-num">100+</span>
+          <span class="stat-label">Clients satisfaits</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">5+</span>
+          <span class="stat-label">Années d'expérience</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">∞</span>
+          <span class="stat-label">Créativité</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SERVICES ══ -->
+<section id="services" class="section-wrap">
+  <div class="container">
+    <div class="services-header reveal">
+      <p class="eyebrow" style="justify-content:center;">Ce que je propose</p>
+      <h2 class="h2">Mes Services</h2>
+    </div>
+    <div class="services-grid">
+
+      <div class="service-card reveal">
+        <p class="service-num">01</p>
+        <div class="service-icon-wrap">
+          <svg fill="none" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </div>
+        <p class="service-name">Création sur mesure</p>
+        <p class="service-desc">Des vêtements uniques, conçus exclusivement pour votre silhouette, vos envies et votre personnalité.</p>
+      </div>
+
+      <div class="service-card reveal">
+        <p class="service-num">02</p>
+        <div class="service-icon-wrap">
+          <svg fill="none" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+        </div>
+        <p class="service-name">Stylisme & Conseil</p>
+        <p class="service-desc">Accompagnement personnalisé pour définir et affirmer votre style, à chaque occasion.</p>
+      </div>
+
+      <div class="service-card reveal">
+        <p class="service-num">03</p>
+        <div class="service-icon-wrap">
+          <svg fill="none" stroke-width="1.5" viewBox="0 0 24 24"><path d="M14.5 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V7.5L14.5 2z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h4"/></svg>
+        </div>
+        <p class="service-name">Retouches & Ajustements</p>
+        <p class="service-desc">Ajustements précis et minutieux pour que chaque vêtement épouse parfaitement votre morphologie.</p>
+      </div>
+
+      <div class="service-card reveal">
+        <p class="service-num">04</p>
+        <div class="service-icon-wrap">
+          <svg fill="none" stroke-width="1.5" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        </div>
+        <p class="service-name">Collections Exclusives</p>
+        <p class="service-desc">Des lignes saisonnières qui fusionnent tradition marocaine, élégance et modernité contemporaine.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ GALLERY ══ -->
+<section id="gallery" class="section-wrap">
+  <div class="container">
+    <div class="gallery-header reveal">
+      <p class="eyebrow">Portfolio</p>
+      <h2 class="h2">Mes Créations</h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item reveal">
+        <div class="gallery-placeholder">
+          <svg width="60" height="60" viewBox="0 0 60 60" fill="none"><rect x="5" y="5" width="50" height="50" stroke="#c9a84c" stroke-width="0.8" rx="1"/><circle cx="30" cy="25" r="8" stroke="#c9a84c" stroke-width="0.8"/><path d="M5 45 Q20 30 30 38 Q40 46 55 32" stroke="#c9a84c" stroke-width="0.8" fill="none"/></svg>
+          <span class="gallery-label">Votre photo ici</span>
+        </div>
+      </div>
+      <div class="gallery-item reveal">
+        <div class="gallery-placeholder">
+          <svg width="60" height="60" viewBox="0 0 60 60" fill="none"><rect x="5" y="5" width="50" height="50" stroke="#c9a84c" stroke-width="0.8" rx="1"/><circle cx="30" cy="25" r="8" stroke="#c9a84c" stroke-width="0.8"/><path d="M5 45 Q20 30 30 38 Q40 46 55 32" stroke="#c9a84c" stroke-width="0.8" fill="none"/></svg>
+          <span class="gallery-label">Votre photo ici</span>
+        </div>
+      </div>
+      <div class="gallery-item reveal">
+        <div class="gallery-placeholder">
+          <svg width="60" height="60" viewBox="0 0 60 60" fill="none"><rect x="5" y="5" width="50" height="50" stroke="#c9a84c" stroke-width="0.8" rx="1"/><circle cx="30" cy="25" r="8" stroke="#c9a84c" stroke-width="0.8"/><path d="M5 45 Q20 30 30 38 Q40 46 55 32" stroke="#c9a84c" stroke-width="0.8" fill="none"/></svg>
+          <span class="gallery-label">Votre photo ici</span>
+        </div>
+      </div>
+      <div class="gallery-item reveal">
+        <div class="gallery-placeholder">
+          <svg width="60" height="60" viewBox="0 0 60 60" fill="none"><rect x="5" y="5" width="50" height="50" stroke="#c9a84c" stroke-width="0.8" rx="1"/><circle cx="30" cy="25" r="8" stroke="#c9a84c" stroke-width="0.8"/><path d="M5 45 Q20 30 30 38 Q40 46 55 32" stroke="#c9a84c" stroke-width="0.8" fill="none"/></svg>
+          <span class="gallery-label">Votre photo ici</span>
+        </div>
+      </div>
+      <div class="gallery-item reveal">
+        <div class="gallery-placeholder">
+          <svg width="60" height="60" viewBox="0 0 60 60" fill="none"><rect x="5" y="5" width="50" height="50" stroke="#c9a84c" stroke-width="0.8" rx="1"/><circle cx="30" cy="25" r="8" stroke="#c9a84c" stroke-width="0.8"/><path d="M5 45 Q20 30 30 38 Q40 46 55 32" stroke="#c9a84c" stroke-width="0.8" fill="none"/></svg>
+          <span class="gallery-label">Votre photo ici</span>
+        </div>
+      </div>
+    </div>
+    <p class="gallery-add-note">Remplacez les zones par vos propres photos de créations</p>
+  </div>
+</section>
+
+<!-- ══ TESTIMONIAL ══ -->
+<section id="testimonial" class="section-wrap">
+  <div class="testimonial-inner reveal">
+    <span class="quote-mark">"</span>
+    <p class="quote-text">
+      Kaoutar a une vision unique de la mode — chaque pièce qu'elle crée raconte une histoire. Son travail sur mesure est d'une précision et d'une élégance incomparables.
+    </p>
+    <p class="quote-author">— Cliente satisfaite · Oujda</p>
+  </div>
+</section>
+
+<!-- ══ CONTACT ══ -->
+<section id="contact" class="section-wrap">
+  <div class="container contact-grid">
+
+    <div class="contact-info reveal-left">
+      <p class="eyebrow">Me contacter</p>
+      <h2 class="h2">Donnons vie<br>à votre vision</h2>
+      <p class="body-text">
+        Que ce soit pour une création sur mesure, un conseil en stylisme ou une simple question, n'hésitez pas à me contacter. Je serai ravie de vous répondre.
+      </p>
+      <div class="contact-list">
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg fill="none" stroke-width="1.5" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.82 19.79 19.79 0 01.01 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.72 6.72l1.28-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          </div>
+          <div class="contact-detail">
+            <span class="c-label">Téléphone</span>
+            <a href="tel:0637061853" class="c-value">063-706-1853</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg fill="none" stroke-width="1.5" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </div>
+          <div class="contact-detail">
+            <span class="c-label">Instagram</span>
+            <a href="https://instagram.com/kaoutar_laaouj" target="_blank" class="c-value">@kaoutar laaouj</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg fill="none" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+          </div>
+          <div class="contact-detail">
+            <span class="c-label">Site web</span>
+            <a href="http://fashion.com" target="_blank" class="c-value">Fashion.com</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg fill="none" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div class="contact-detail">
+            <span class="c-label">Adresse</span>
+            <span class="c-value">Bd. Med VI, Oujda, Maroc</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal-right">
+      <p class="eyebrow">Formulaire de contact</p>
+      <form class="contact-form" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="fname">Prénom</label>
+            <input type="text" id="fname" class="form-input" placeholder="Votre prénom" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="lname">Nom</label>
+            <input type="text" id="lname" class="form-input" placeholder="Votre nom" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="email">Email</label>
+          <input type="email" id="email" class="form-input" placeholder="votre@email.com" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="service">Service souhaité</label>
+          <select id="service" class="form-input" style="appearance:none; cursor:pointer;">
+            <option value="" disabled selected>Choisissez un service</option>
+            <option>Création sur mesure</option>
+            <option>Stylisme & Conseil</option>
+            <option>Retouches & Ajustements</option>
+            <option>Collections Exclusives</option>
+            <option>Autre</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="msg">Message</label>
+          <textarea id="msg" class="form-textarea" placeholder="Décrivez votre projet…" required></textarea>
+        </div>
+        <button type="submit" class="form-submit">Envoyer le message</button>
+        <div id="form-success" style="display:none; font-family:'Cormorant Garamond',serif; font-style:italic; color:var(--gold); font-size:1rem;">
+          ✓ Votre message a été envoyé. Merci !
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- MAP STRIP -->
+<div class="map-strip">
+  <div class="map-grid"></div>
+  <div class="map-pin-wrap">
+    <div class="map-pin">◆</div>
+    <p class="map-address">Boulevard Mohammed VI · Oujda · Maroc</p>
+  </div>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#hero" class="footer-logo">Kaoutar Laaouj</a>
+      <p class="footer-tagline">Fashion Designer · Oujda</p>
+    </div>
+    <div>
+      <div class="footer-links">
+        <a href="#about">À propos</a>
+        <a href="#services">Services</a>
+        <a href="#gallery">Créations</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+    <div class="footer-social">
+      <a href="https://instagram.com/kaoutar_laaouj" target="_blank" class="social-btn">IG</a>
+      <a href="tel:0637061853" class="social-btn">☏</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 Kaoutar Laaouj — Tous droits réservés</p>
+    <p class="footer-copy">Oujda, Maroc</p>
+  </div>
+</footer>
+
+<!-- ══ SCRIPTS ══ -->
+<script>
+  /* Custom cursor */
+  const cur = document.getElementById('cursor');
+  const ring = document.getElementById('cursor-ring');
+  document.addEventListener('mousemove', e => {
+    cur.style.left  = e.clientX + 'px';
+    cur.style.top   = e.clientY + 'px';
+    ring.style.left = e.clientX + 'px';
+    ring.style.top  = e.clientY + 'px';
+  });
+  document.querySelectorAll('a, button, .service-card, .gallery-item').forEach(el => {
+    el.addEventListener('mouseenter', () => { cur.style.width='20px'; cur.style.height='20px'; cur.style.opacity='0.5'; });
+    el.addEventListener('mouseleave', () => { cur.style.width='12px'; cur.style.height='12px'; cur.style.opacity='1'; });
+  });
+
+  /* Navbar scroll */
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  /* Mobile menu */
+  function toggleMenu() {
+    const menu = document.getElementById('mobileMenu');
+    const burger = document.getElementById('burger');
+    menu.classList.toggle('open');
+    burger.classList.toggle('open');
+  }
+
+  /* Particles */
+  const canvas = document.getElementById('particles');
+  for (let i = 0; i < 28; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.cssText = `
+      left:${Math.random()*100}%;
+      top:${60+Math.random()*40}%;
+      --dur:${6+Math.random()*10}s;
+      --delay:${-Math.random()*12}s;
+    `;
+    canvas.appendChild(p);
+  }
+
+  /* Scroll reveal */
+  const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach((e, idx) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('in'), idx * 80);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  revealEls.forEach(el => io.observe(el));
+
+  /* Form */
+  function handleSubmit(e) {
+    e.preventDefault();
+    document.getElementById('form-success').style.display = 'block';
+    e.target.reset();
+    setTimeout(() => { document.getElementById('form-success').style.display = 'none'; }, 5000);
+  }
+</script>
+</body>
+</html>
